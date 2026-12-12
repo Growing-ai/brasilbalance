@@ -100,8 +100,8 @@
       <a href="#faq" data-t="nav_faq"></a>
       <a class="btn btn-green" href="#contato" data-t="nav_cta"></a>
       <div class="lang" role="group" aria-label="Idioma / Language">
-        <button type="button" data-lang="pt">PT</button>
-        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="pt" title="Português (Brasil)">BR</button>
+        <button type="button" data-lang="en" title="English">EN</button>
       </div>
     </nav>
   </div>
@@ -311,6 +311,7 @@
   }
 
   function setLang(lang){
+    if(lang === "br" || lang === "pt-br") lang = "pt";
     if(!T[lang]) lang = "pt";
     const t = T[lang];
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
@@ -330,7 +331,7 @@
 
   document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
     setLang(b.dataset.lang);
-    const u = new URL(location.href); u.searchParams.set("lang", b.dataset.lang); history.replaceState(null,"",u);
+    const u = new URL(location.href); u.searchParams.set("lang", b.dataset.lang === "pt" ? "br" : b.dataset.lang); history.replaceState(null,"",u);
   }));
 
   // Ordem: ?lang=en no link → escolha salva → português
