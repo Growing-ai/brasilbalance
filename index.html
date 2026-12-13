@@ -190,13 +190,13 @@
   //         ou "url" = link do YouTube.
   const IMG = "https://zinzino.image-service.eu-north-1-prod.vmnd.tv/api/v2/img/";
   const VIDEOS = [
-    { zp: 1731, img: IMG+"6adb23b6e4b004edf6605df2-1792746428112", min: 2,
+    { zp: 1731, yt: { pt: "HzgkoiPK2VQ" }, img: IMG+"6adb23b6e4b004edf6605df2-1792746428112", min: 2,
       pt: ["Comece algo seu", "A oportunidade em 2 minutos: por que tantas pessoas estão construindo um negócio com a Zinzino."],
       en: ["Start something of your own", "The opportunity in 2 minutes: why so many people are building a business with Zinzino."] },
-    { zp: 1499, img: IMG+"69ae89e4e4b02cef2ebbd61e-1773046245717", min: 2,
+    { zp: 1499, yt: { pt: "U_iNvVvLdRU" }, img: IMG+"69ae89e4e4b02cef2ebbd61e-1773046245717", min: 2,
       pt: ["Conheça o Balance Concept", "O conceito principal da Zinzino: testar, equilibrar e testar de novo."],
       en: ["Meet Balance Concept", "Zinzino's core concept: test, balance and test again."] },
-    { zp: 297, img: IMG+"67459b50e4b0278d1662ff2e-1740069167084", min: 2,
+    { zp: 297, yt: { pt: "lNWnLEZJkKs" }, img: IMG+"67459b50e4b0278d1662ff2e-1740069167084", min: 2,
       pt: ["O Balance Concept explicado", "Ômega-3 e ômega-6: por que o equilíbrio importa e como o teste mostra o resultado."],
       en: ["Balance Concept explained", "Omega-3 and omega-6: why the balance matters and how the test shows the result."] },
     { zp: 267, img: IMG+"6744d166e4b08c64097c6460-1732563303376", min: 40,
@@ -285,8 +285,10 @@
     const t = T[lang], grid = document.getElementById("videoGrid");
     grid.innerHTML = "";
     VIDEOS.forEach((v,i)=>{
-      const yt = ytId(v.url);
-      const src = v.zp ? `https://www.zinzinoplay.com/${lang}/watch/${v.zp}`
+      const dub = v.yt && v.yt[lang];
+      const yt = dub || ytId(v.url);
+      const src = dub ? `https://www.youtube-nocookie.com/embed/${dub}?autoplay=1&rel=0&hl=${lang}`
+                : v.zp ? `https://www.zinzinoplay.com/${lang}/watch/${v.zp}`
                 : yt ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&hl=${lang}` : null;
       const img = v.img || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : "");
       const [title, text] = v[lang];
