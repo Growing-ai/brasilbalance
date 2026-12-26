@@ -20,6 +20,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 <body>
 <header><div class="wrap"><a class="logo" href="/"><b>Brasil</b> <span>Balance</span><i></i></a><a class="back" href="/">Página inicial</a></div></header>
 <main><div class="manotestas" data-kalba="pt-BR"></div></main>
-<script async src="https://manotestas.lt/iskiepis.js"></script>
+<script>
+/* /teste/#exemplo abre direto o exemplo de resultado */
+function exemplo(){var f=document.querySelector('.manotestas iframe');if(f&&location.hash==='#exemplo'&&f.src.indexOf('#')<0)f.src+='#pavyzdys'}
+</script>
+<script async src="https://manotestas.lt/iskiepis.js" onload="exemplo()"></script>
 </body>
 </html>
