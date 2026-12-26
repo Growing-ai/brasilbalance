@@ -125,8 +125,8 @@
     <h1 data-t="h1"></h1>
     <p data-t="hero_p"></p>
     <div class="ctas">
-      <a class="btn btn-gold" href="#videos" data-t="hero_btn1"></a>
-      <a class="btn btn-ghost" href="#contato" data-t="hero_btn2"></a>
+      <a class="btn btn-gold" href="/teste/" data-t="hero_test"></a>
+      <a class="btn btn-ghost" href="#videos" data-t="hero_btn1"></a>
     </div>
   </div>
 </section>
@@ -237,8 +237,8 @@
     pt: {
       title: "Oportunidade Zinzino no Brasil",
       desc: "A Zinzino está chegando ao Brasil (previsão: 2027). Assista a 4 vídeos e prepare-se antes da abertura.",
-      nav_test: "Meu teste", nav_train: "Treinamento",
-      test_h: "Já fez o BalanceTest? Entenda o seu resultado", test_p: "Digite o número do cartão do teste ou fotografe o cartão. Você verá cada indicador explicado em português, com imagens simples, e poderá baixar o resultado em PDF.", test_btn1: "Ver o meu resultado", test_btn2: "Ver um exemplo", nav_why: "Por que agora", nav_videos: "Vídeos", nav_faq: "Perguntas", nav_cta: "Fale comigo",
+      nav_test: "Meu teste", hero_test: "Ver o resultado do meu teste", nav_train: "Treinamento",
+      test_h: "Já fez o BalanceTest? Entenda o seu resultado", test_p: "Digite o número do cartão do teste ou fotografe o cartão. Você verá cada indicador explicado em português, com imagens simples, e poderá ouvir a explicação e baixar o resultado em PDF.", test_btn1: "Ver o meu resultado", test_btn2: "Ver um exemplo", nav_why: "Por que agora", nav_videos: "Vídeos", nav_faq: "Perguntas", nav_cta: "Fale comigo",
       eyebrow: "Pré-lançamento · Previsão 2027",
       h1: "A Zinzino está chegando ao Brasil. Prepare-se antes da abertura.",
       hero_p: "A abertura está prevista para o 2º–3º trimestre de 2027. Saúde baseada em testes, produtos com assinatura e um plano de compensação internacional. Assista a 4 vídeos e esteja pronto desde o primeiro dia.",
@@ -271,8 +271,8 @@
     en: {
       title: "Zinzino Opportunity in Brazil",
       desc: "Zinzino is coming to Brazil (planned for 2027). Watch 4 videos and get ready before the launch.",
-      nav_test: "My test", nav_train: "Training",
-      test_h: "Taken the BalanceTest? Understand your result", test_p: "Enter the number on your test card or take a photo of the card. You will see each indicator explained in Portuguese, with simple pictures, and you can download the result as a PDF.", test_btn1: "See my result", test_btn2: "See an example", nav_why: "Why now", nav_videos: "Videos", nav_faq: "FAQ", nav_cta: "Talk to me",
+      nav_test: "My test", hero_test: "See my test result", nav_train: "Training",
+      test_h: "Taken the BalanceTest? Understand your result", test_p: "Enter the number on your test card or take a photo of the card. You will see each indicator explained in plain English, with simple pictures, and you can download the result as a PDF.", test_btn1: "See my result", test_btn2: "See an example", nav_why: "Why now", nav_videos: "Videos", nav_faq: "FAQ", nav_cta: "Talk to me",
       eyebrow: "Pre-launch · Planned for 2027",
       h1: "Zinzino is coming to Brazil. Get ready before the launch.",
       hero_p: "The launch is planned for Q2–Q3 2027. Test-based health, subscription products and an international compensation plan. Watch 4 videos and be ready from day one.",
@@ -354,6 +354,7 @@
     document.querySelector(".brand-full").textContent = brandFull;
     document.title = `${brandFull} — ${t.title}`;
     document.querySelector('meta[name="description"]').content = t.desc;
+    document.querySelectorAll('a[href^="/teste/"]').forEach(a=>{a.href = "/teste/" + (lang === "en" ? "?lang=en" : "") + (a.hash || "")});
     document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang === lang));
     const wa = document.getElementById("waLink");
     wa.href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.wa_text)}` : "#contato";
