@@ -208,6 +208,7 @@
   });
   $("#logout").addEventListener("click", () => { localStorage.removeItem(AUTH); location.reload(); });
 
+  const enOnly = x => LANG === "pt" && !x.page && !!(x.mp4 || x.zp) && !(x.mp4 && x.mp4.pt) && !(x.yt && x.yt.pt);
   const steps = () => C.days.flatMap((d,di) => d.steps.map((s,si) => ({...s, di, si})));
   const stepDone = id => !!P.done[id];
   function unlocked(id){ return true; }
@@ -251,7 +252,7 @@
     m.innerHTML = `
       <div class="head"><div class="eyebrow">${tr("day")} ${s.di+1} · ${tr("lesson")} ${s.si+1} ${tr("of")} ${d.steps.length}</div><h2></h2><p></p></div>
       <div class="stage">
-        <div class="video" id="player">${vid ? `<div class="soon"><button class="btn play" type="button" id="playBtn">▶ ${tr("play")}</button>${s.min ? `<div class="dur">${s.min} min</div>` : ""}</div>`
+        <div class="video" id="player">${vid ? `<div class="soon"><button class="btn play" type="button" id="playBtn">▶ ${tr("play")}</button>${s.min ? `<div class="dur">${s.min} min${enOnly(s) ? " · áudio em inglês por enquanto" : ""}</div>` : ""}</div>`
           : `<div class="soon"><b>${tr("soonT")}</b>${tr("soonP")}<br><button class="btn" type="button" id="readBtn">${tr("read")}</button></div>`}</div>
         <div class="slide"><h3>${tr("keys")}</h3><ul></ul></div>
       </div>
@@ -276,13 +277,15 @@
       const lk = $("#links"); const h = document.createElement("h3"); h.textContent = tr("watch"); lk.appendChild(h);
       const box = document.createElement("div"); box.className = "video inline"; box.hidden = true;
       s.links.forEach(x => { const a = document.createElement("button"); a.type = "button"; a.className = "lnk";
-        a.textContent = "▶ " + L(x.title) + (x.min ? ` · ${x.min} min` : "");
+        a.textContent = (x.page ? "→ " : "▶ ") + L(x.title) + (x.min ? ` · ${x.min} min` : "") + (enOnly(x) ? " · áudio em inglês por enquanto" : "");
         a.onclick = () => {
           lk.querySelectorAll(".lnk").forEach(b => b.classList.toggle("on", b === a));
           box.hidden = false;
-          const xm = x.mp4 && (x.mp4[LANG] || x.mp4.en);
+          if (x.page) { window.open(x.page + "?lang=" + LANG + (x.hash || ""), "_blank"); box.hidden = true; return; }
+          const xy = x.yt && x.yt[LANG];
+          const xm = !xy && x.mp4 && (x.mp4[LANG] || x.mp4.en);
           box.innerHTML = xm ? `<video src="${xm}" controls autoplay playsinline></video>`
-            : `<iframe src="${x.zp ? `https://www.zinzinoplay.com/en/watch/${x.zp}` : x.url}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+            : `<iframe src="${xy ? `https://www.youtube-nocookie.com/embed/${xy}?autoplay=1&rel=0` : x.zp ? `https://www.zinzinoplay.com/en/watch/${x.zp}` : x.url}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
           box.firstElementChild.title = L(x.title);
           box.scrollIntoView({behavior:"smooth", block:"center"});
         };
@@ -332,7 +335,7 @@
       const h = document.createElement("h3"); h.textContent = tr("day") + " " + (di+1) + " · " + L(d.title); vl.appendChild(h);
       list.forEach(s0 => { const s = all.find(x => x.id === s0.id); n++;
         const it = document.createElement("div"); it.className = "vi" + (P.seen[s.id] ? " seen" : "") + (VCUR === s.id ? " cur" : ""); it.id = "v-" + s.id;
-        it.innerHTML = `<button class="vh" type="button"><span class="n">${P.seen[s.id] ? "✓" : n}</span><span class="t"></span><span class="m">${s.min ? s.min + " min" : ""}</span></button>`;
+        it.innerHTML = `<button class="vh" type="button"><span class="n">${P.seen[s.id] ? "✓" : n}</span><span class="t"></span><span class="m">${s.min ? s.min + " min" : ""}${enOnly(s) ? " · EN" : ""}</span></button>`;
         it.querySelector(".t").textContent = L(s.title);
         it.querySelector(".vh").onclick = () => { VCUR = VCUR === s.id ? null : s.id; if (VCUR) { P.seen[s.id] = 1; save(); } videos(); if (VCUR) $("#v-" + s.id).scrollIntoView({behavior:"smooth", block:"start"}); };
         if (VCUR === s.id) {
